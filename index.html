@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loquinte, Shawn Lynzkie Andierzson - Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: #f8f9fc;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 1rem;
+    }
+
+    header h1 { font-size: 2rem; font-weight: bold; }
+    header p { font-size: 1rem; margin-top: 0.5rem; opacity: 0.9; }
+
+    section {
+      padding: 3rem 1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    #about p {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .project {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .project:hover { transform: translateY(-5px); }
+    .project h3 { margin-bottom: 0.5rem; color: #667eea; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #667eea;
+      color: white;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #556cd6; }
+
+    #formMessage { margin-top: 1rem; text-align: center; color: green; }
+
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+
+    /* Calculator */
+    #calculator {
+      display: none;
+      padding: 2rem 1rem;
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+
+    #calc {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 1.6rem;
+      text-align: right;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .buttons button {
+      padding: 1rem;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #667eea;
+      color: white;
+      transition: background 0.3s;
+    }
+    .buttons button:hover { background: #556cd6; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="me.jpg" alt="My Photo" />
+    <h1>Loquinte, Shawn Lynzkie Andierzson</h1>
+    <p>Aspiring Web Developer | Passionate Learner</p>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm Shawn Lynzkie, a beginner web developer who enjoys creating clean, simple, and functional websites.</p>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects-grid">
+      <div class="project" onclick="showCalculator()">
+        <h3>Calculator</h3>
+        <p>A basic calculator built with JavaScript, styled with CSS for a sleek UI.</p>
+      </div>
+    </div>
+  </section>
+
+<!-- Slideshow Section -->
+  <section id="intro-slides">
+    <h2>Get to Know Me</h2>
+    <div class="slideshow-container">
+      <div class="slide fade">
+        <p>👋 Hi! My name is <b>Shawn Lynzkie Andierzson Loquinte</b>.</p>
+      </div>
+      <div class="slide fade">
+        <p>💻 I’m an aspiring <b>Web Developer</b> who wants to be a Software Developer soon.</p>
+      </div>
+      <div class="slide fade">
+        <p>📚 I enjoy <b>learning new technologies</b> and improving my skills every day.</p>
+      </div>
+      <div class="slide fade">
+        <p>🚀 My goal is to become a professional <b>full-stack developer</b> in the future.</p>
+      </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="dots" style="text-align:center; margin-top: 1rem;">
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+      <span class="dot" onclick="currentSlide(4)"></span>
+    </div>
+  </section>
+
+
+
+  <!-- Calculator -->
+  <section id="calculator">
+    <h2>Calculator</h2>
+    <div id="calc">
+      <button onclick="closeCalculator()" style="float:right; background:#e74c3c; color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer;">❌ Close</button>
+      <br><br>
+      <input type="text" id="display" readonly>
+      <div class="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="backspace()">⌫</button>
+        <button onclick="appendValue('/')">÷</button>
+        <button onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('+')">+</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="calculate()">=</button>
+
+        <button onclick="appendValue('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button onclick="squareRoot()">√</button>
+      </div>
+    </div>
+  </section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form action="https://formspree.io/f/mqayeqrz" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+  <footer>
+    <p>&copy; 2025 Loquinte, Shawn Lynzkie Andierzson. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // (1) Show calculator
+    function showCalculator() {
+      document.getElementById("calculator").style.display = "block";
+    }
+
+    // (2) Close calculator
+    function closeCalculator() {
+      document.getElementById("calculator").style.display = "none";
+    }
+
+    // (3) Append value
+    function appendValue(value) {
+      document.getElementById("display").value += value;
+    }
+
+    // (4) Clear display
+    function clearDisplay() {
+      document.getElementById("display").value = "";
+    }
+
+    // (5) Backspace
+    function backspace() {
+      let display = document.getElementById("display");
+      display.value = display.value.slice(0, -1);
+    }
+
+    // (6) Calculate result
+    function calculate() {
+      let display = document.getElementById("display");
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    // (7) Square root
+    function squareRoot() {
+      let display = document.getElementById("display");
+      display.value = Math.sqrt(display.value);
+    }
+
+    // (8) Contact form message
+    const form = document.getElementById("contactForm");
+    const msg = document.getElementById("formMessage");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      msg.textContent = "Thanks for reaching out! I’ll reply soon.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
